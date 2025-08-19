@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <title>Quiz Game</title>
-  <style>
+ <style>
 body {
   font-family: 'Segoe UI', sans-serif;
-  background: linear-gradient(135deg, #a8e6cf, #56ab2f); /* lively green gradient */
+  background: linear-gradient(135deg, #a8e6cf, #56ab2f);
   background-size: 400% 400%;
   animation: bgShift 15s ease infinite;
   display: flex;
@@ -15,6 +15,7 @@ body {
   height: 100vh;
   margin: 0;
   color: #1b5e20;
+  padding: 10px;
 }
 
 @keyframes bgShift {
@@ -24,15 +25,17 @@ body {
 }
 
 .quiz-container {
-  background: linear-gradient(145deg, #e0f7da, #a5d6a7); /* subtle container gradient */
-  padding: 30px 40px;
+  background: linear-gradient(145deg, #e0f7da, #a5d6a7);
+  padding: 20px 25px;
   border-radius: 20px;
-  width: 500px;
+  width: 100%;
+  max-width: 500px;
   box-shadow: 0 15px 35px rgba(0, 100, 0, 0.3), 0 0 25px rgba(76, 175, 80, 0.2) inset;
   text-align: center;
   animation: fadein 0.8s ease-in-out;
   border: 2px solid #00c853;
   color: #1b5e20;
+  box-sizing: border-box;
 }
 
 @keyframes fadein {
@@ -43,14 +46,14 @@ body {
 h2 {
   margin: 0 0 20px;
   color: #1b5e20;
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   text-shadow: 1px 1px 3px #76ff03;
 }
 
 .option {
   background: #d0f8ce;
-  padding: 14px;
-  margin: 10px 0;
+  padding: 12px;
+  margin: 8px 0;
   cursor: pointer;
   border-radius: 15px;
   border: 2px solid transparent;
@@ -59,11 +62,12 @@ h2 {
   color: #1b5e20;
   font-weight: bold;
   box-shadow: 0 4px 12px rgba(76, 175, 80, 0.2);
+  font-size: 0.95rem;
 }
 
 .option:hover {
   background: #a5d6a7;
-  transform: scale(1.05) translateY(-2px);
+  transform: scale(1.03) translateY(-1px);
   border-color: #00c853;
   box-shadow: 0 6px 20px rgba(76, 175, 80, 0.5);
 }
@@ -89,8 +93,8 @@ h2 {
 }
 
 button {
-  margin-top: 20px;
-  padding: 14px 32px;
+  margin-top: 15px;
+  padding: 12px 28px;
   cursor: pointer;
   background: linear-gradient(45deg, #00c853, #64dd17);
   color: white;
@@ -98,22 +102,22 @@ button {
   border: none;
   border-radius: 15px;
   transition: all 0.3s ease;
-  font-size: 1.1rem;
+  font-size: 1rem;
   box-shadow: 0 6px 20px rgba(76, 175, 80, 0.5), 0 0 10px #00c853 inset;
 }
 
 button:hover {
   background: linear-gradient(45deg, #76ff03, #00c853);
-  transform: translateY(-3px) scale(1.07);
+  transform: translateY(-2px) scale(1.05);
   box-shadow: 0 8px 25px rgba(76, 175, 80, 0.7), 0 0 15px #00c853 inset;
 }
 
 .hidden { display: none; }
 
 .message {
-  margin-top: 16px;
+  margin-top: 12px;
   font-weight: bold;
-  font-size: 1.15em;
+  font-size: 1.05em;
   min-height: 1.2em;
   color: #1b5e20;
   text-shadow: 0 0 3px #76ff03;
@@ -123,7 +127,7 @@ button:hover {
   background: #b9f6ca;
   border-radius: 25px;
   height: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 15px;
   overflow: hidden;
   box-shadow: inset 0 0 8px rgba(76, 175, 80, 0.3);
 }
@@ -137,22 +141,53 @@ button:hover {
 }
 
 .score {
-  font-size: 14px;
+  font-size: 13px;
   color: #00c853;
   font-weight: bold;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   text-shadow: 0 0 3px #76ff03;
 }
 
 .attempts {
-  font-size: 12px;
+  font-size: 11px;
   color: #1b5e20;
-  margin-top: 4px;
+  margin-top: 3px;
   min-height: 1em;
   text-shadow: 0 0 2px #76ff03;
 }
 
-  </style>
+/* Floating End Quiz button */
+#endQuizBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 14px 26px;
+  background: linear-gradient(45deg, #ff1744, #d50000);
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(255, 23, 68, 0.5);
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+
+#endQuizBtn:hover {
+  background: linear-gradient(45deg, #d50000, #ff1744);
+  transform: scale(1.08);
+}
+
+/* -------------------- MEDIA QUERIES -------------------- */
+@media (max-width: 600px) {
+  .quiz-container {
+    padding: 15px 20px;
+  }
+  h2 { font-size: 1.2rem; }
+  .option { font-size: 0.9rem; padding: 10px; }
+  button { font-size: 0.95rem; padding: 10px 22px; }
+}
+</style>
 </head>
 <body>
 
@@ -173,9 +208,12 @@ button:hover {
   <div id="attempts" class="attempts"></div>
 </div>
 
+<!-- Floating End Quiz Button -->
+<button id="endQuizBtn">End Quiz</button>
+
 <script>
 /* -------------------- DATA -------------------- */
-const quizData = [
+const quizData = [ 
 
   { question: "Q1. What is agriculture?", options: ["Practice of making tools", "Practice of cultivating plants and rearing animals", "Study of soil only", "Process of storing grains"], answer: 1 },
   { question: "Q2. Why is agriculture important in India?", options: ["Provides internet services", "Plays a role in economy and employment", "Only produces clothing material", "Is the main source of electricity"], answer: 1 },
@@ -210,9 +248,8 @@ let currentQuestion = 0;
 let selectedOption = null;
 let score = 0;
 let wrongAttemptsForCurrent = 0;
-const MAX_ATTEMPTS = 3; // total tries allowed for a question
+const MAX_ATTEMPTS = 3;
 
-/* -------------------- ELEMENTS -------------------- */
 const questionEl = document.getElementById('question');
 const optionsEl = document.getElementById('options');
 const submitBtn = document.getElementById('submitBtn');
@@ -222,6 +259,7 @@ const messageEl = document.getElementById('message');
 const attemptsEl = document.getElementById('attempts');
 const progressBar = document.getElementById('progressBar');
 const scoreDisplay = document.getElementById('scoreDisplay');
+const endQuizBtn = document.getElementById('endQuizBtn');
 
 /* -------------------- SOUNDS -------------------- */
 const correctSound = new Audio("correct-6033.mp3");
@@ -233,27 +271,22 @@ wrongSound.preload = "auto";
 function renderQuestion({ resetAttempts = false } = {}) {
   const q = quizData[currentQuestion];
   if (resetAttempts) wrongAttemptsForCurrent = 0;
-
-  // UI
   questionEl.textContent = q.question;
   optionsEl.innerHTML = '';
   messageEl.textContent = '';
   attemptsEl.textContent = wrongAttemptsForCurrent > 0
     ? `Attempts used: ${wrongAttemptsForCurrent}/${MAX_ATTEMPTS}`
     : '';
-
-  // Buttons
   submitBtn.classList.remove('hidden');
   retryBtn.classList.add('hidden');
   nextBtn.classList.add('hidden');
 
-  // Options
   q.options.forEach((option, index) => {
     const div = document.createElement('div');
     div.textContent = option;
     div.classList.add('option');
     div.onclick = () => {
-      if (submitBtn.classList.contains('hidden')) return; // prevent selecting after submit
+      if (submitBtn.classList.contains('hidden')) return;
       document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
       div.classList.add('selected');
       selectedOption = index;
@@ -263,29 +296,19 @@ function renderQuestion({ resetAttempts = false } = {}) {
 
   updateProgress();
 }
-
 function updateProgress() {
   const progress = (currentQuestion / quizData.length) * 100;
   progressBar.style.width = progress + "%";
 }
+function lockOptions() { document.querySelectorAll('.option').forEach(o => o.style.pointerEvents = 'none'); }
+function unlockOptions() { document.querySelectorAll('.option').forEach(o => o.style.pointerEvents = 'auto'); }
 
-/* -------------------- LOGIC -------------------- */
-function lockOptions() {
-  document.querySelectorAll('.option').forEach(o => o.style.pointerEvents = 'none');
-}
-function unlockOptions() {
-  document.querySelectorAll('.option').forEach(o => o.style.pointerEvents = 'auto');
-}
-
+/* -------------------- SUBMIT -------------------- */
 submitBtn.onclick = () => {
-  if (selectedOption === null) {
-    alert("Please select an option!");
-    return;
-  }
+  if (selectedOption === null) { alert("Please select an option!"); return; }
   const correctAnswer = quizData[currentQuestion].answer;
   const optionDivs = document.querySelectorAll('.option');
   lockOptions();
-
   if (selectedOption === correctAnswer) {
     messageEl.textContent = "✅ Correct!";
     score++;
@@ -298,12 +321,8 @@ submitBtn.onclick = () => {
   } else {
     wrongAttemptsForCurrent++;
     wrongSound.play();
-
-    // Mark only the chosen one as wrong; do NOT show the correct answer yet
     optionDivs[selectedOption].classList.add('wrong');
-
     if (wrongAttemptsForCurrent >= MAX_ATTEMPTS) {
-      // Now show the correct answer and allow only Next
       messageEl.textContent = "❌ Out of attempts.";
       optionDivs[correctAnswer].classList.add('correct');
       submitBtn.classList.add('hidden');
@@ -319,59 +338,40 @@ submitBtn.onclick = () => {
     }
   }
 };
-
-retryBtn.onclick = () => {
-  // Keep the current wrongAttemptsForCurrent; just reset UI for this same question
-  selectedOption = null;
-  unlockOptions();
-  renderQuestion({ resetAttempts: false }); // DO NOT reset attempts here
-};
+retryBtn.onclick = () => { selectedOption = null; unlockOptions(); renderQuestion({ resetAttempts: false }); };
 nextBtn.onclick = () => {
   currentQuestion++;
   selectedOption = null;
-
   if (currentQuestion < quizData.length) {
-    renderQuestion({ resetAttempts: true }); // new question = reset attempts
-    unlockOptions();
-  } else {
-    progressBar.style.width = "100%";
-    questionEl.textContent = "🎉 Quiz Complete!";
-    optionsEl.innerHTML = "";
-    nextBtn.classList.add('hidden');
-    retryBtn.classList.add('hidden');
-    submitBtn.classList.add('hidden');
-
-    // Calculate percentage score
-    const percentage = (score / quizData.length) * 100;
-    let performanceMessage = "";
-
-    if (percentage >= 90) {
-      performanceMessage = "🌟 Excellent!";
-    } else if (percentage >= 70) {
-      performanceMessage = "👍 Good Job!";
-    } else if (percentage >= 50) {
-      performanceMessage = "🙂 Average!";
-    } else {
-      performanceMessage = "🔄 Please try again!";
-    }
-
-    messageEl.textContent = `${performanceMessage}`;
-    attemptsEl.textContent = '';
-    scoreDisplay.textContent = `Final Score: ${score} / ${quizData.length} (${Math.round(percentage)}%)`;
-  }
+    renderQuestion({ resetAttempts: true }); unlockOptions();
+  } else { endQuiz(); }
 };
 
+/* -------------------- END QUIZ -------------------- */
+function endQuiz() {
+  progressBar.style.width = "100%";
+  questionEl.textContent = "🎉 Quiz Ended!";
+  optionsEl.innerHTML = "";
+  nextBtn.classList.add('hidden');
+  retryBtn.classList.add('hidden');
+  submitBtn.classList.add('hidden');
 
-/* Keyboard shortcuts: Enter = Submit, R = Retry, N = Next */
-document.addEventListener('keydown', (e) => {
-  if (e.key.toLowerCase() === 'enter' && !submitBtn.classList.contains('hidden')) submitBtn.click();
-  if (e.key.toLowerCase() === 'r' && !retryBtn.classList.contains('hidden')) retryBtn.click();
-  if (e.key.toLowerCase() === 'n' && !nextBtn.classList.contains('hidden')) nextBtn.click();
-});
+  const attempted = currentQuestion + 1; // how many questions were shown
+  const percentage = (score / attempted) * 100;
+  let performanceMessage = "";
+  if (percentage >= 90) performanceMessage = "🌟 Excellent!";
+  else if (percentage >= 70) performanceMessage = "👍 Good Job!";
+  else if (percentage >= 50) performanceMessage = "🙂 Average!";
+  else performanceMessage = "🔄 Please try again!";
+
+  messageEl.textContent = `${performanceMessage}`;
+  attemptsEl.textContent = '';
+  scoreDisplay.textContent = `Final Score: ${score} / ${attempted} (${Math.round(percentage)}%)`;
+}
+endQuizBtn.onclick = endQuiz;
 
 /* -------------------- INIT -------------------- */
 renderQuestion({ resetAttempts: true });
 </script>
-
 </body>
 </html>
